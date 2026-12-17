@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center_vertical"
+    android:padding="14dp" android:background="@drawable/widget_background">
+    <TextView android:id="@+id/widget_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Un mot pour toi 💜" android:textStyle="bold" android:textColor="#6C4AB6" android:textSize="13sp"/>
+    <TextView android:id="@+id/widget_message" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Chaque jour est une nouvelle chance." android:textColor="#252238" android:textSize="15sp" android:paddingTop="6dp"/>
+    <TextView android:id="@+id/widget_next" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Toucher pour un autre message" android:textColor="#8A829C" android:textSize="11sp" android:paddingTop="6dp"/>
+</LinearLayout>

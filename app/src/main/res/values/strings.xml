@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Love &amp; Positivity</string>
+    <string name="channel_name">Messages programmés</string>
+    <string name="widget_description">Messages positifs qui changent automatiquement</string>
+    <string name="widget_next_hint">Touchez pour le message suivant ›</string>
+</resources>
