@@ -86,7 +86,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun setInterval(min: Int) {
         a.prefs.widgetIntervalMin = min
         interval.value = min
-        WidgetScheduler.apply(a)
+        WidgetScheduler.apply(a, replace = true)
+        viewModelScope.launch { WidgetUpdater.refresh(a, false) }
     }
 
     fun toggleCategory(cat: String) {

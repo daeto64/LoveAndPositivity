@@ -18,7 +18,8 @@ enum class MsgCategory(val label: String, val emoji: String) {
     BIRTHDAY("Anniversaire", "🎂"),
     GRATITUDE("Gratitude", "🙏"),
     PEACE("Paix et bonheur", "🕊️"),
-    CUSTOM("Personnalisé", "✍️");
+    CUSTOM("Personnalisé", "✍️"),
+    NOEL("fete de noel","🍗");
 
     companion object {
         fun from(name: String): MsgCategory = values().firstOrNull { it.name == name } ?: CUSTOM

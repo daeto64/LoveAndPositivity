@@ -29,28 +29,9 @@ class App : Application() {
         }
     }
 
-    /**
-     * Synchronise les messages intégrés lorsqu'une nouvelle version de la
-     * bibliothèque est publiée. Les lignes existantes ne sont jamais remplacées :
-     * favoris, visibilité widget et messages personnalisés restent intacts.
-     *
-     * Si l'application s'arrête pendant l'import, le contrôle des textes existants
-     * évite les doublons lors de la prochaine tentative.
-     */
+    /** Insère la bibliothèque intégrée au premier lancement (ou après effacement des données). */
     suspend fun seedIfEmpty() {
-        val libraryVersion = MessageLibrary.VERSION
-        if (prefs.messageLibraryVersion >= libraryVersion) return
-
-        val dao = db.messages()
-        val existingTexts = dao.all().mapTo(mutableSetOf()) { it.text }
-        val missingMessages = MessageLibrary.seed().filter { it.text !in existingTexts }
-
-        if (missingMessages.isNotEmpty()) {
-            dao.insertAll(missingMessages)
-        }
-
-        // Enregistrer la version seulement après l'import réussi.
-        prefs.messageLibraryVersion = libraryVersion
+        if (db.messages().count() == 0) db.messages().insertAll(MessageLibrary.seed())
     }
 }
 

@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.widget.RemoteViews
 import com.example.loveandpositivity.MainActivity
 import com.example.loveandpositivity.R
@@ -22,10 +23,8 @@ object WidgetUpdater {
 
         val app = ctx.app
         val eligible = WidgetLogic.eligible(app.db.messages().all(), app.prefs.widgetExcluded)
-        var idx = app.prefs.widgetIndex
-        if (advance) idx += 1
-        val msg = WidgetLogic.pick(eligible, idx)
-        app.prefs.widgetIndex = if (eligible.isEmpty()) 0 else Math.floorMod(idx, eligible.size)
+        val msg = WidgetLogic.next(eligible, app.prefs.widgetLastId, advance)
+        if (msg != null) app.prefs.widgetLastId = msg.id
 
         val views = RemoteViews(ctx.packageName, R.layout.widget_message)
         val cat = msg?.let { MsgCategory.from(it.category) }
@@ -39,6 +38,14 @@ object WidgetUpdater {
         )
         views.setOnClickPendingIntent(R.id.widget_root, next)
         mgr.updateAppWidget(ids, views)
+    }
+
+    /** Demande au lanceur de placer le widget. false = non pris en charge par ce téléphone. */
+    fun requestPin(ctx: Context): Boolean {
+        if (!ctx.packageManager.hasSystemFeature(PackageManager.FEATURE_APP_WIDGETS)) return false
+        val mgr = AppWidgetManager.getInstance(ctx) ?: return false
+        if (!mgr.isRequestPinAppWidgetSupported) return false
+        return mgr.requestPinAppWidget(ComponentName(ctx, MessageWidgetProvider::class.java), null, null)
     }
 
     fun openAppIntent(ctx: Context): PendingIntent = PendingIntent.getActivity(

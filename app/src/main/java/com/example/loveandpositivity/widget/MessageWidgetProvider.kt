@@ -11,7 +11,10 @@ import kotlinx.coroutines.launch
 class MessageWidgetProvider : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
-        run(context) { WidgetUpdater.refresh(context, advance = false) }
+        run(context) {
+            WidgetUpdater.refresh(context, advance = false)
+            WidgetScheduler.apply(context)
+        }
     }
 
     override fun onEnabled(context: Context) {

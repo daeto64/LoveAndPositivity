@@ -16,14 +16,10 @@ class Prefs(context: Context) {
         get() = sp.getStringSet("excluded", emptySet()) ?: emptySet()
         set(v) = sp.edit().putStringSet("excluded", v).apply()
 
-    /** Dernière version de la bibliothèque intégrée synchronisée dans Room. */
-    var messageLibraryVersion: Int
-        get() = sp.getInt("message_library_version", 0)
-        set(v) = sp.edit().putInt("message_library_version", v).apply()
-
-    var widgetIndex: Int
-        get() = sp.getInt("widget_index", 0)
-        set(v) = sp.edit().putInt("widget_index", v).apply()
+    /** Identifiant du dernier message affiché par le widget. */
+    var widgetLastId: Long
+        get() = sp.getLong("widget_last_id", 0L)
+        set(v) = sp.edit().putLong("widget_last_id", v).apply()
 
     fun clear() = sp.edit().clear().apply()
 }

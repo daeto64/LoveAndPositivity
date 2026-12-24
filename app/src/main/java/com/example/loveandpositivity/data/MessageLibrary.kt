@@ -2,11 +2,6 @@ package com.example.loveandpositivity.data
 
 /** Bibliothèque locale de messages originaux en français (13 par catégorie). */
 object MessageLibrary {
-    /**
-     * À incrémenter à chaque ajout ou modification de messages intégrés.
-     * App synchronise les nouveautés une seule fois par version.
-     */
-    const val VERSION = 2
 
     val data: Map<MsgCategory, List<String>> = mapOf(
         MsgCategory.LOVE to listOf(
@@ -58,7 +53,7 @@ object MessageLibrary {
 
         MsgCategory.FOR_HIM to listOf(
             "Mon amour, tu es mon pilier et ma plus belle certitude. 💙",
-            "Merci d'être l'homme qui me fait me sentir en sécurité.",
+            "Merci pour ta force tranquille, elle me donne confiance.",
             "Ta force tranquille me rassure plus que tu ne l'imagines.",
             "Bonne journée, mon chéri. Que tout ce que tu entreprends te réussisse. 💪",
             "Tu mérites de grandes choses, et je crois en toi de tout mon cœur.",
@@ -220,6 +215,21 @@ object MessageLibrary {
             "Que l'harmonie remplisse chacune de tes journées.",
             "Sois doux avec toi-même : tu fais de ton mieux. 🌿",
             "Le bonheur est un chemin que l'on dessine pas après pas."
+        ),
+        MsgCategory.NOEL to listOf(
+            "En cette nuit de Noël, je voudrais que tu saches quelque chose : parmi toutes les personnes que la vie a placées sur mon chemin, ta présence a une valeur que les mots ont parfois du mal à expliquer. Je te souhaite une fête remplie de douceur, mais surtout une année où tu découvriras à quel point tu mérites d'être heureux(se). Joyeux Noël à toi. ❤️",
+            "Si je pouvais déposer un cadeau devant ta porte ce soir, je n'y mettrais ni argent, ni bijoux, ni objet précieux. J'y déposerais la certitude que tu comptes pour quelqu'un, que ton existence fait une différence et que même dans tes jours les plus difficiles, tu n'es pas une personne oubliée. Que Noël te rende tout l'amour que tu as parfois donné sans rien demander. Joyeux Noël !",
+            "Je ne sais pas toujours ce que tu traverses derrière ton sourire, les combats que tu mènes en silence ou les inquiétudes que tu gardes pour toi. Mais ce Noël, je souhaite que la vie te donne enfin une raison de souffler, de sourire sans te forcer et de dormir sans avoir le cœur lourd. Tu mérites aussi d'être soutenu(e), choyé(e) et heureux(se). Joyeux Noël.",
+            "Il y a des blessures que les fêtes ne font pas disparaître, des absences qui se font encore plus sentir et des souvenirs qui reviennent lorsque tout le monde semble heureux. Si ton cœur porte quelque chose de lourd aujourd'hui, je te souhaite une nuit douce. Que tu trouves un peu de paix, une petite lumière et la force de croire encore aux beaux jours. Tu n'as pas besoin d'être fort(e) tout le temps. Joyeux Noël.",
+            "Aujourd'hui, je ne veux pas seulement te souhaiter un joyeux Noël. Je veux célébrer le fait que tu existes. Il y a des personnes qui passent dans une vie sans rien y changer, et d'autres dont la simple présence laisse une trace. J'espère que tu sais que tu fais partie de ces personnes qui ont de la valeur, même lorsqu'elles ne s'en rendent pas compte. Que cette fête te le rappelle. Joyeux Noël !",
+            "Je te souhaite des bonheurs qui ne font pas de bruit : un réveil sans inquiétude, un appel qui te fait sourire, une bonne nouvelle que tu n'attendais plus, une main qui reste quand tout devient difficile et des soirées où ton cœur se sent enfin à sa place. Que Noël ouvre pour toi une porte vers une vie plus douce. Tu mérites ces petits miracles du quotidien. Joyeux Noël.",
+            "Même lorsque les kilomètres séparent les personnes, il existe des pensées qui savent trouver leur chemin. Alors, où que tu sois ce soir, reçois cette pensée sincère : j'espère que tu es entouré(e) de paix, que tu ne manques pas d'amour et que tu sens, quelque part, qu'une personne pense à toi avec affection. La distance peut éloigner les corps, mais elle n'efface pas les liens précieux. Joyeux Noël !",
+            "Je te souhaite un Noël à la hauteur de la bonté que tu offres aux autres. Que les gestes que tu fais discrètement te reviennent sous forme de belles surprises. Que les paroles réconfortantes que tu as prononcées pour quelqu'un soient un jour prononcées pour toi. Et que l'amour que tu distribues ne te laisse jamais vide. Cette fois, j'espère que la vie prendra soin de toi aussi. Joyeux Noël !",
+            "Peut-être que cette année n'a pas été celle que tu avais imaginée. Peut-être que certains projets attendent encore, que certaines portes sont restées fermées et que tu as dû recommencer plusieurs fois. Mais regarde-toi : tu es encore là, avec des rêves quelque part dans le cœur. Pour Noël, je te souhaite de retrouver le courage de les poursuivre et de voir enfin une belle partie de tes efforts porter leurs fruits. Joyeux Noël !",
+            "Je ne peux pas te promettre que tous tes jours seront faciles, ni que la vie répondra toujours à tes attentes. Mais je peux te souhaiter quelque chose de plus profond : que tu rencontres des personnes qui ne te feront pas douter de ta valeur, que tu ne sois plus obligé(e) de supplier pour recevoir de l'affection et que tu trouves des endroits où tu peux être toi-même sans avoir peur d'être jugé(e). Que Noël t'apporte cette paix. Joyeux Noël !",
+            "Parmi les lumières qui brillent ce soir, il y en a une que j'aimerais garder allumée spécialement pour toi. Elle représente tous les bons moments, toutes les pensées bienveillantes et toute la reconnaissance que je ressens pour la personne que tu es. Je ne sais pas ce que demain nous réserve, mais je souhaite sincèrement que ton chemin soit rempli de belles rencontres et de raisons de remercier la vie. Joyeux Noël !",
+            "Si cette année pouvait parler, elle raconterait peut-être des choses que tu n'as jamais dites à personne. Elle parlerait de tes efforts, de tes déceptions, de tes sacrifices et de ces moments où tu as dû trouver de la force alors que tu n'en avais presque plus. Aujourd'hui, je veux simplement te dire : sois fier(ère) de ton chemin. Tu as le droit de célébrer ta vie, même si tout n'est pas encore parfait. Que Noël t'apporte une nouvelle douceur. Joyeux Noël !",
+            "Ce Noël, je ne vais pas te souhaiter une vie sans problèmes, car je sais que cela n'existe pas. Je vais plutôt te souhaiter un cœur qui ne perd pas espoir, des personnes qui restent sincères, une santé qui te permet de profiter de chaque instant, des portes qui s'ouvrent après de longues attentes et surtout la capacité de reconnaître ton bonheur lorsqu'il se présente. Si un jour tu oublies combien tu es précieux(se), relis ce message. Tu mérites de belles choses. Joyeux Noël ! ❤️"
         )
     )
 

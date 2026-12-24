@@ -24,6 +24,14 @@ class WidgetLogicTest {
         assertNull(WidgetLogic.pick(emptyList(), 3))
         assertNull(WidgetLogic.daily(emptyList(), 100))
     }
+    @Test fun next_advancesKeepsAndWraps() {
+        val e = WidgetLogic.eligible(all, emptySet())
+        assertEquals(2L, WidgetLogic.next(e, 1, advance = true)?.id)
+        assertEquals(2L, WidgetLogic.next(e, 2, advance = false)?.id)
+        assertEquals(1L, WidgetLogic.next(e, 4, advance = true)?.id)
+        assertEquals(4L, WidgetLogic.next(e, 3, advance = false)?.id)
+        assertNull(WidgetLogic.next(emptyList(), 1, advance = true))
+    }
     @Test fun daily_isStableForAGivenDay() {
         assertEquals(WidgetLogic.daily(all, 20000)?.id, WidgetLogic.daily(all, 20000)?.id)
     }
