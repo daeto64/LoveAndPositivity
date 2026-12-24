@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -40,14 +41,16 @@ import com.example.loveandpositivity.ui.MainViewModel
 import com.example.loveandpositivity.ui.components.ScreenTitle
 import com.example.loveandpositivity.ui.components.SectionCard
 import com.example.loveandpositivity.ui.components.toast
+import com.example.loveandpositivity.widget.WidgetUpdater
 
-private val intervals = listOf(15 to "Toutes les 15 minutes", 30 to "Toutes les 30 minutes", 60 to "Toutes les heures", 0 to "Manuel (toucher le widget)")
+private val intervals = listOf(15 to "Toutes les 15 minutes", 30 to "Toutes les 30 minutes", 60 to "Toutes les heures", 180 to "Toutes les 3 heures", 360 to "Toutes les 6 heures", 720 to "Toutes les 12 heures", 0 to "Manuel (toucher le widget)")
 
 @Composable
 fun SettingsScreen(vm: MainViewModel) {
     val ctx = LocalContext.current
     val interval by vm.interval.collectAsState()
     val excluded by vm.excluded.collectAsState()
+    var selected by remember(interval) { mutableStateOf(interval) }
     var confirmErase by remember { mutableStateOf(false) }
 
     Column(
@@ -57,20 +60,31 @@ fun SettingsScreen(vm: MainViewModel) {
         ScreenTitle("Réglages")
 
         SectionCard {
-            Text("Widget d'écran d'accueil", fontWeight = FontWeight.Bold)
+            Text("Paramètres du widget", fontWeight = FontWeight.Bold)
             Text(
                 "Pour l'ajouter : appui long sur l'écran d'accueil → Widgets → Love & Positivity. " +
                     "Touchez le widget pour passer au message suivant.",
                 style = MaterialTheme.typography.bodySmall
             )
+            OutlinedButton(
+                onClick = {
+                    val accepted = runCatching { WidgetUpdater.requestPin(ctx) }.getOrDefault(false)
+                    if (!accepted) toast(ctx, "Votre écran d'accueil n'accepte pas l'ajout automatique du widget. Essayez un autre lanceur.")
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Ajouter le widget à l'écran d'accueil") }
             Spacer(Modifier.height(8.dp))
             Text("Fréquence de changement", fontWeight = FontWeight.Medium)
             intervals.forEach { (min, label) ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(selected = interval == min, onClick = { vm.setInterval(min) })
+                    RadioButton(selected = selected == min, onClick = { selected = min })
                     Text(label)
                 }
             }
+            Button(
+                onClick = { vm.setInterval(selected); toast(ctx, "Réglage du widget appliqué.") },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Enregistrer et appliquer") }
             Text(
                 "Android limite les mises à jour périodiques à 15 minutes minimum et peut les retarder en économie d'énergie.",
                 style = MaterialTheme.typography.bodySmall

@@ -40,6 +40,13 @@ object WidgetLogic {
     fun pick(list: List<MessageEntity>, index: Int): MessageEntity? =
         if (list.isEmpty()) null else list[Math.floorMod(index, list.size)]
 
+    /** Message suivant après lastId (ordre des identifiants). Sans avance, garde lastId s'il est encore autorisé. */
+    fun next(list: List<MessageEntity>, lastId: Long, advance: Boolean): MessageEntity? {
+        val sorted = list.sortedBy { it.id }
+        if (!advance) sorted.firstOrNull { it.id == lastId }?.let { return it }
+        return sorted.firstOrNull { it.id > lastId } ?: sorted.firstOrNull()
+    }
+
     fun daily(all: List<MessageEntity>, epochDay: Long): MessageEntity? =
         if (all.isEmpty()) null else all[Math.floorMod(epochDay, all.size.toLong()).toInt()]
 }

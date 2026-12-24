@@ -19,7 +19,8 @@ import java.util.concurrent.TimeUnit
 object WidgetScheduler {
     private const val NAME = "lp_widget_rotation"
 
-    fun apply(ctx: Context) {
+    /** replace = true : annule l'ancienne programmation et repart pour un intervalle complet. */
+    fun apply(ctx: Context, replace: Boolean = false) {
         val wm = WorkManager.getInstance(ctx)
         val minutes = ctx.app.prefs.widgetIntervalMin
         val hasWidget = AppWidgetManager.getInstance(ctx)
@@ -28,8 +29,12 @@ object WidgetScheduler {
             wm.cancelUniqueWork(NAME)
             return
         }
-        val req = PeriodicWorkRequestBuilder<WidgetWorker>(minutes.toLong(), TimeUnit.MINUTES).build()
-        wm.enqueueUniquePeriodicWork(NAME, ExistingPeriodicWorkPolicy.UPDATE, req)
+        val req = PeriodicWorkRequestBuilder<WidgetWorker>(minutes.toLong(), TimeUnit.MINUTES)
+            .setInitialDelay(minutes.toLong(), TimeUnit.MINUTES)
+            .build()
+        val policy = if (replace) ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE
+        else ExistingPeriodicWorkPolicy.UPDATE
+        wm.enqueueUniquePeriodicWork(NAME, policy, req)
     }
 
     fun cancel(ctx: Context) {

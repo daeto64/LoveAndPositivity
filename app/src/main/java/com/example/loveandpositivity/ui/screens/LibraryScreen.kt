@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -55,7 +56,7 @@ import com.example.loveandpositivity.ui.components.ScreenTitle
 import com.example.loveandpositivity.ui.components.copyText
 
 @Composable
-fun LibraryScreen(vm: MainViewModel, favStart: Boolean) {
+fun LibraryScreen(vm: MainViewModel, favStart: Boolean, onCreateStatus: () -> Unit) {
     val ctx = LocalContext.current
     val all by vm.messages.collectAsState()
     var query by rememberSaveable { mutableStateOf("") }
@@ -79,8 +80,13 @@ fun LibraryScreen(vm: MainViewModel, favStart: Boolean) {
             Spacer(Modifier.height(16.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                 ScreenTitle("Bibliothèque (${list.size})")
-                IconButton(onClick = { if (list.isNotEmpty()) random = list.random() }) {
-                    Icon(Icons.Default.Shuffle, contentDescription = "Message au hasard")
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = onCreateStatus) {
+                        Icon(Icons.Default.Image, contentDescription = "Créer un statut image", tint = MaterialTheme.colorScheme.primary)
+                    }
+                    IconButton(onClick = { if (list.isNotEmpty()) random = list.random() }) {
+                        Icon(Icons.Default.Shuffle, contentDescription = "Message au hasard")
+                    }
                 }
             }
             OutlinedTextField(

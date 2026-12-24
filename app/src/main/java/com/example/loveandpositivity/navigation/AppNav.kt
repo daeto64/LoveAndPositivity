@@ -6,6 +6,7 @@ import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -26,11 +27,13 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.loveandpositivity.ui.MainViewModel
+import com.example.loveandpositivity.ui.screens.BooksScreen
 import com.example.loveandpositivity.ui.screens.HistoryScreen
 import com.example.loveandpositivity.ui.screens.HomeScreen
 import com.example.loveandpositivity.ui.screens.LibraryScreen
 import com.example.loveandpositivity.ui.screens.ScheduleScreen
 import com.example.loveandpositivity.ui.screens.SettingsScreen
+import com.example.loveandpositivity.ui.screens.StatusStudioScreen
 
 private data class Tab(val base: String, val route: String, val label: String, val icon: ImageVector)
 
@@ -58,24 +61,27 @@ fun AppRoot() {
 
     Scaffold(
         bottomBar = {
-            NavigationBar {
-                tabs.forEach { t ->
-                    NavigationBarItem(
-                        selected = route.startsWith(t.base),
-                        onClick = { nav.go(t.route) },
-                        icon = { Icon(t.icon, contentDescription = t.label) },
-                        label = { Text(t.label, maxLines = 1, fontSize = 11.sp) }
-                    )
+            if (route != "status") {
+                NavigationBar {
+                    tabs.forEach { t ->
+                        NavigationBarItem(
+                            selected = route.startsWith(t.base),
+                            onClick = { nav.go(t.route) },
+                            icon = { Icon(t.icon, contentDescription = t.label) },
+                            label = { Text(t.label, maxLines = 1, fontSize = 11.sp) }
+                        )
+                    }
                 }
             }
         }
     ) { pad ->
         NavHost(nav, startDestination = "home", modifier = Modifier.padding(pad)) {
             composable("home") { HomeScreen(vm, nav) }
+            composable("books") { BooksScreen { nav.popBackStack() } }
             composable(
                 "library?fav={fav}",
                 arguments = listOf(navArgument("fav") { type = NavType.BoolType; defaultValue = false })
-            ) { e -> LibraryScreen(vm, e.arguments?.getBoolean("fav") ?: false) }
+            ) { e -> LibraryScreen(vm, e.arguments?.getBoolean("fav") ?: false) { nav.go("status") } }
             composable(
                 "schedule?edit={edit}",
                 arguments = listOf(navArgument("edit") { type = NavType.LongType; defaultValue = -1L })
@@ -85,6 +91,7 @@ fun AppRoot() {
             }
             composable("history") { HistoryScreen(vm, nav) }
             composable("settings") { SettingsScreen(vm) }
+            composable("status") { StatusStudioScreen(vm) { nav.popBackStack() } }
         }
     }
 }

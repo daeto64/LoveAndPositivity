@@ -12,7 +12,7 @@ class MessageLibraryTest {
     }
     @Test fun library_coversTwelveRequiredCategories() {
         val required = MsgCategory.values().filter { it != MsgCategory.CUSTOM }
-        assertEquals(12, required.size)
+        assertEquals(15, required.size)
         required.forEach { assertTrue("catégorie vide : $it", (MessageLibrary.data[it]?.size ?: 0) >= 10) }
     }
     @Test fun messages_areNonBlankAndUnique() {
