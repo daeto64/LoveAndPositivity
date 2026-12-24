@@ -2,9 +2,14 @@
 
 Application Android native (Kotlin + Jetpack Compose + Material 3) pour **programmer des messages positifs ou affectueux** vers un contact (SMS ou WhatsApp) et afficher des **messages inspirants dans un widget** d'écran d'accueil. Tout fonctionne **hors ligne**, en local, sans compte, sans publicité, sans suivi.
 
-> ## État réel de la livraison (à lire en premier)
-TéléchargerVersion actuelle : **1.0.2**. [Télécharger la dernière version (https://github.com/daeto64/LoveAndPositivity/releases/latest) Compatible avec Android 8.0 et plus. Certains téléphones ou lanceurs ne permettent pas d'ajouter des widgets.
-> Téléchargez la dernière version de l'application dans [Releases](https://github.com/daeto64/LoveAndPositivity/releases/latest).
+## Télécharger
+
+Version actuelle : **1.0.2**.
+
+[Télécharger la dernière version](https://github.com/daeto64/LoveAndPositivity/releases/latest)
+
+Compatible avec Android 8.0 et plus. Certains téléphones ou lanceurs ne permettent pas d'ajouter des widgets.
+
 ## Compiler et installer
 
 Prérequis : Android Studio (Koala 2024.1 ou plus récent) avec JDK 17+, SDK Android 34.
