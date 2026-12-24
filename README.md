@@ -5,8 +5,7 @@ Application Android native (Kotlin + Jetpack Compose + Material 3) pour **progra
 > ## État réel de la livraison (à lire en premier)
 > Le projet source correspond à la version **1.1.3**. Le Studio de statuts permet maintenant de choisir une photo dans la galerie du téléphone, de la recadrer automatiquement au format Publication ou Story, puis de superposer le message et la signature personnelle (20 caractères maximum). La création sur fond dégradé reste disponible. Les fonctionnalités déjà présentes — bibliothèque, favoris, programmation SMS/WhatsApp, historique et widget — sont conservées.
 > **Cette version modifiée n'a pas pu être compilée ni exécutée dans l'environnement de préparation** : le SDK Android n'y est pas installé et Gradle n'a pas pu télécharger sa distribution faute d'accès réseau. Les tests ne sont donc pas déclarés réussis.
-> Aucun APK mis à jour n'a été généré. Si un ancien fichier APK est présent dans `apk/`, il ne contient pas le Studio de statuts. La compilation et les essais sur téléphone doivent être effectués dans Android Studio (voir ci-dessous).
-
+> Téléchargez la dernière version de l'application dans [Releases](https://github.com/daeto64/LoveAndPositivity/releases/latest).
 ## Compiler et installer
 
 Prérequis : Android Studio (Koala 2024.1 ou plus récent) avec JDK 17+, SDK Android 34.
