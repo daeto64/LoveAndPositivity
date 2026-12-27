@@ -2,9 +2,51 @@
 
 Application Android native (Kotlin + Jetpack Compose + Material 3) pour **programmer des messages positifs ou affectueux** vers un contact (SMS ou WhatsApp) et afficher des **messages inspirants dans un widget** d'écran d'accueil. Tout fonctionne **hors ligne**, en local, sans compte, sans publicité, sans suivi.
 
+## Refonte visuelle 1.0.3
+
+Cette version refond l'interface sans changer la logique métier de l'application
+(Room, envoi SMS/WhatsApp, alarmes exactes, widget, Studio de statuts et livres PDF
+sont inchangés). Le dépôt GitHub d'origine n'a pas été modifié : le travail a été
+réalisé sur une copie locale du projet.
+
+- **Thème violet / rose harmonisé** : tous les rôles Material 3 sont renseignés en clair
+  comme en sombre (y compris `tertiary`, `outline`, `error`), avec une typographie et
+  des formes (coins arrondis) explicites. Les couleurs codées en dur de l'ancien écran
+  d'accueil (boutons orange, cartes rose vif au texte sombre) ont disparu : tout passe
+  par le thème, donc le mode sombre reste lisible partout.
+- **Accueil** : message du jour en dégradé violet → rose avec animation douce au
+  changement de message, action principale pleine largeur, accès rapides en grille
+  (messages, favoris, programmés, widget), bouton Livres, puis cartes « Messages programmés »
+  et « Autorisations » aux couleurs du thème.
+- **Messages** : recherche avec icône et bouton d'effacement, chips de catégories,
+  cartes bordées avec étiquette de catégorie, cœur favori animé, états vides proprement
+  affichés selon le filtre (aucun favori, aucun résultat…).
+- **Programmer** : parcours lisible en 4 étapes numérotées (destinataire, canal,
+  message, date et heure), champs avec icônes, message sélectionné bordé et coché,
+  erreurs et dialogues arrondis. La logique (sélecteur de contacts système, validations,
+  autorisations demandées à la confirmation) est inchangée.
+- **Historique** : en-tête avec nombre total d'envois, cartes avec icône du canal
+  (SMS / WhatsApp) et puce de statut, état vide explicatif. Tous les libellés d'action
+  sont conservés.
+- **Réglages** : sections séparées et titrées (widget, catégories affichées, fiabilité,
+  données et confidentialité), boutons espacés et cohérents.
+- **Livres** : cartes avec couverture stylée violet / rose, auteur mis en avant.
+- **Studio de statuts** : barre supérieure, champs et aperçu aux couleurs du thème ;
+  le rendu d'image généré est strictement inchangé.
+- **Navigation** : barre inférieure du thème (indicateur violet clair, icône pleine
+  sur l'onglet actif), transitions douces entre écrans, barre masquée sur le Studio
+  et les Livres.
+- **Version** : 1.0.3 (code 9) pour permettre une mise à jour par-dessus l'installation
+  précédente. Aucune permission ajoutée ; `keystore.properties` et le keystore restent
+  locaux et ne sont pas distribués.
+
+Petits plus visuels uniquement : animations d'apparition/changement de message,
+cœur favori dont la couleur s'anime, états vides soignés. Aucune fonctionnalité
+n'a été retirée ni ajoutée côté logique.
+
 ## Télécharger
 
-Version actuelle : **1.0.2**.
+Version actuelle : **1.0.3** (refonte visuelle harmonisée, voir ci-dessous).
 
 [Télécharger la dernière version](https://github.com/daeto64/LoveAndPositivity/releases/latest)
 

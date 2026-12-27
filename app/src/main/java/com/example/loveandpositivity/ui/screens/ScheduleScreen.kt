@@ -13,6 +13,7 @@ import android.os.Build
 import android.provider.ContactsContract
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,17 +21,30 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Event
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Send
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -44,6 +58,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -55,8 +70,9 @@ import com.example.loveandpositivity.data.MsgCategory
 import com.example.loveandpositivity.data.Validators
 import com.example.loveandpositivity.navigation.go
 import com.example.loveandpositivity.ui.MainViewModel
-import com.example.loveandpositivity.ui.components.ScreenTitle
+import com.example.loveandpositivity.ui.components.ScreenHeader
 import com.example.loveandpositivity.ui.components.SectionCard
+import com.example.loveandpositivity.ui.components.StepHeader
 import com.example.loveandpositivity.ui.components.formatDateTime
 import com.example.loveandpositivity.ui.components.hasPerm
 import com.example.loveandpositivity.ui.components.toast
@@ -87,6 +103,13 @@ private fun pickDateTime(ctx: Context, current: Long, onPicked: (Long) -> Unit) 
     }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show()
 }
 
+/**
+ * Programmation d'un message — parcours en 4 étapes refondu visuellement.
+ * Toute la logique est inchangée : sélecteur de contacts système (sans
+ * permission Contacts), validation, demande des autorisations SMS /
+ * notifications au moment de confirmer, dialogue récapitulatif et
+ * enregistrement via le ViewModel.
+ */
 @Composable
 fun ScheduleScreen(vm: MainViewModel, nav: NavController, editId: Long?) {
     val ctx = LocalContext.current
@@ -170,11 +193,15 @@ fun ScheduleScreen(vm: MainViewModel, nav: NavController, editId: Long?) {
         Modifier.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        ScreenTitle(if (editId != null) "Modifier la programmation" else "Programmer un message")
+        ScreenHeader(
+            title = if (editId != null) "Modifier la programmation" else "Programmer un message",
+            subtitle = "Destinataire, canal, message, date : quatre étapes simples.",
+            icon = Icons.Default.Schedule
+        )
 
         SectionCard {
-            Text("1. Destinataire", fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(8.dp))
+            StepHeader(1, "Destinataire")
+            Spacer(Modifier.height(12.dp))
             OutlinedButton(
                 onClick = {
                     try {
@@ -183,89 +210,171 @@ fun ScheduleScreen(vm: MainViewModel, nav: NavController, editId: Long?) {
                         toast(ctx, "Aucune application Contacts disponible : saisissez le numéro à la main.", long = true)
                     }
                 },
+                modifier = Modifier.fillMaxWidth().height(50.dp),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Icon(Icons.Default.Person, contentDescription = null, modifier = Modifier.size(19.dp))
+                Spacer(Modifier.size(8.dp))
+                Text("Choisir dans mes contacts")
+            }
+            Spacer(Modifier.height(10.dp))
+            OutlinedTextField(
+                value = name, onValueChange = { name = it }, label = { Text("Nom") }, singleLine = true,
+                leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
+                shape = RoundedCornerShape(14.dp),
                 modifier = Modifier.fillMaxWidth()
-            ) { Text("Choisir dans mes contacts") }
-            Spacer(Modifier.height(8.dp))
-            OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Nom") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            Spacer(Modifier.height(8.dp))
+            )
+            Spacer(Modifier.height(10.dp))
             OutlinedTextField(
                 value = phone, onValueChange = { phone = it }, label = { Text("Numéro de téléphone") }, singleLine = true,
+                leadingIcon = { Icon(Icons.Default.Phone, contentDescription = null) },
+                shape = RoundedCornerShape(14.dp),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone), modifier = Modifier.fillMaxWidth()
             )
         }
 
         SectionCard {
-            Text("2. Canal d'envoi", fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(8.dp))
+            StepHeader(2, "Canal d'envoi")
+            Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Channel.values().forEach { c ->
-                    FilterChip(selected = channel == c.name, onClick = { channel = c.name }, label = { Text(c.label) })
+                    FilterChip(selected = channel == c.name, onClick = { channel = c.name }, label = { Text(c.label) }, leadingIcon = {
+                        Icon(
+                            if (c == Channel.SMS) Icons.Default.Email else Icons.Default.Send,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    })
                 }
             }
-            Spacer(Modifier.height(8.dp))
-            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
-                Text(limits, modifier = Modifier.padding(12.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
+            Spacer(Modifier.height(12.dp))
+            Card(
+                shape = RoundedCornerShape(14.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+            ) {
+                Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Icon(
+                        Icons.Default.Info,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Text(limits, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
+                }
             }
             if (channel == Channel.WHATSAPP.name && phone.isNotBlank() && !Validators.hasInternationalPrefix(phone)) {
-                Spacer(Modifier.height(6.dp))
-                Text("Astuce : ajoutez l'indicatif du pays (+237…) pour que WhatsApp trouve le contact.", style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(8.dp))
+                Text("Astuce : ajoutez l'indicatif du pays (+237…) pour que WhatsApp trouve le contact.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
 
         SectionCard {
-            Text("3. Message", fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(8.dp))
+            StepHeader(3, "Message")
+            Spacer(Modifier.height(12.dp))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(MsgCategory.values().toList()) { c ->
                     FilterChip(selected = category == c.name, onClick = { category = c.name }, label = { Text("${c.emoji} ${c.label}") })
                 }
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(10.dp))
             val choices = messages.filter { it.category == category }
             if (choices.isEmpty()) {
-                Text("Aucun message dans cette catégorie : écrivez le vôtre ci-dessous.", style = MaterialTheme.typography.bodySmall)
+                Text("Aucun message dans cette catégorie : écrivez le vôtre ci-dessous.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             choices.forEach { m ->
+                val selected = text == m.text
                 Card(
                     onClick = { text = m.text },
                     modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
+                    shape = RoundedCornerShape(14.dp),
+                    border = if (selected) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     colors = CardDefaults.cardColors(
-                        containerColor = if (text == m.text) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant
+                        containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant
                     )
-                ) { Text(m.text, modifier = Modifier.padding(12.dp), style = MaterialTheme.typography.bodyMedium) }
+                ) {
+                    Row(
+                        Modifier.padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            m.text,
+                            modifier = Modifier.weight(1f),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
+                        )
+                        if (selected) {
+                            Icon(
+                                Icons.Default.Check,
+                                contentDescription = "Message sélectionné",
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                }
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(10.dp))
             OutlinedTextField(
                 value = text, onValueChange = { text = it }, label = { Text("Texte du message (modifiable)") },
                 minLines = 3, modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(14.dp),
                 supportingText = { Text("${text.length}/${Validators.MAX_MESSAGE_LENGTH}") }
             )
         }
 
         SectionCard {
-            Text("4. Date et heure", fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(8.dp))
-            OutlinedButton(onClick = { pickDateTime(ctx, at) { at = it } }, modifier = Modifier.fillMaxWidth()) { Text(formatDateTime(at)) }
+            StepHeader(4, "Date et heure")
+            Spacer(Modifier.height(12.dp))
+            OutlinedButton(
+                onClick = { pickDateTime(ctx, at) { at = it } },
+                modifier = Modifier.fillMaxWidth().height(54.dp),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Icon(Icons.Default.Event, contentDescription = null, modifier = Modifier.size(19.dp))
+                Spacer(Modifier.size(8.dp))
+                Text(formatDateTime(at), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            }
         }
 
         if (showErrors && errors.isNotEmpty()) {
-            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
-                Column(Modifier.padding(12.dp)) {
-                    errors.forEach { Text("• $it", color = MaterialTheme.colorScheme.onErrorContainer) }
+            Card(
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)
+            ) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    errors.forEach { err ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(
+                                Icons.Default.Warning,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onErrorContainer,
+                                modifier = Modifier.size(17.dp)
+                            )
+                            Text("• $err", color = MaterialTheme.colorScheme.onErrorContainer, style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
                 }
             }
         }
 
         Button(
             onClick = { if (errors.isEmpty()) showConfirm = true else showErrors = true },
-            modifier = Modifier.fillMaxWidth()
-        ) { Text("Vérifier et programmer") }
+            modifier = Modifier.fillMaxWidth().height(54.dp),
+            shape = RoundedCornerShape(16.dp)
+        ) {
+            Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(19.dp))
+            Spacer(Modifier.size(8.dp))
+            Text("Vérifier et programmer", style = MaterialTheme.typography.titleSmall)
+        }
         TextButton(onClick = { nav.go("home") }, modifier = Modifier.fillMaxWidth()) { Text("Annuler") }
+        Spacer(Modifier.height(6.dp))
     }
 
     if (showConfirm) {
         AlertDialog(
             onDismissRequest = { showConfirm = false },
+            shape = RoundedCornerShape(24.dp),
             title = { Text("Vérifiez avant de confirmer") },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {

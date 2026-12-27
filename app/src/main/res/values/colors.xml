@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Marque Love & Positivity (harmonisée avec le thème Compose) -->
     <color name="brand_purple">#7E57C2</color>
+    <color name="brand_pink">#C7366E</color>
+    <!-- Fonds de fenêtre : évite l'éclair blanc au démarrage en thème sombre -->
+    <color name="window_background_light">#F8F6FB</color>
+    <color name="window_background_dark">#15121A</color>
+    <color name="status_bar_dark">#15121A</color>
 </resources>

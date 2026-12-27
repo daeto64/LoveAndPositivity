@@ -3,8 +3,10 @@ package com.example.loveandpositivity.ui.screens
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.widget.Toast
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,8 +14,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.MenuBook
@@ -35,14 +41,23 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.example.loveandpositivity.data.BookInfo
 import com.example.loveandpositivity.data.officialBooks
+import com.example.loveandpositivity.ui.components.EmptyState
 import java.io.File
 
+/**
+ * Bibliothèque de livres — refonte visuelle sans changement de logique :
+ * ouverture du PDF intégré via FileProvider et dialogue de découverte
+ * sont conservés à l'identique.
+ */
 @Composable
 fun BooksScreen(onBack: () -> Unit) {
     val context = LocalContext.current
@@ -80,62 +95,111 @@ fun BooksScreen(onBack: () -> Unit) {
         modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) {
-                Icon(Icons.Default.ArrowBack, contentDescription = "Retour")
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            IconButton(
+                onClick = onBack,
+                modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant, CircleShape)
+            ) {
+                Icon(Icons.Default.ArrowBack, contentDescription = "Retour", tint = MaterialTheme.colorScheme.onSurface)
             }
             Text(
                 "Les meilleurs livres pour s’épanouir",
                 style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.weight(1f)
             )
         }
-        Text("Découvre notre sélection de livres et choisis ceux qui t'intéressent.")
+        Text(
+            "Découvre notre sélection de livres et choisis ceux qui t'intéressent.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
 
         if (officialBooks.isEmpty()) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                elevation = CardDefaults.cardElevation(1.dp)
             ) {
-                Column(
-                    Modifier.fillMaxWidth().padding(20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Icon(
-                        Icons.Default.MenuBook,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    Text("La sélection arrive bientôt", fontWeight = FontWeight.SemiBold)
-                    Text("De nouveaux livres seront proposés prochainement.")
-                }
+                EmptyState(
+                    icon = Icons.Default.MenuBook,
+                    title = "La sélection arrive bientôt",
+                    message = "De nouveaux livres seront proposés prochainement."
+                )
             }
         } else {
-            Text("${officialBooks.size} livre(s) disponible(s)", style = MaterialTheme.typography.titleSmall)
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(
+                "${officialBooks.size} livre(s) disponible(s)",
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.primary
+            )
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 items(officialBooks, key = { it.id }) { book ->
-                    Card(modifier = Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    Icons.Default.MenuBook,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary
-                                )
-                                Column(Modifier.weight(1f).padding(start = 10.dp)) {
-                                    Text(book.title, fontWeight = FontWeight.Bold)
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = MaterialTheme.shapes.large,
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        elevation = CardDefaults.cardElevation(1.dp)
+                    ) {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Row(verticalAlignment = Alignment.Top) {
+                                // Couverture stylisée aux couleurs violet / rose du thème
+                                Box(
+                                    modifier = Modifier
+                                        .width(56.dp)
+                                        .height(76.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(
+                                            Brush.linearGradient(
+                                                listOf(
+                                                    MaterialTheme.colorScheme.primary,
+                                                    MaterialTheme.colorScheme.secondary
+                                                )
+                                            )
+                                        ),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        Icons.Default.MenuBook,
+                                        contentDescription = null,
+                                        tint = Color.White,
+                                        modifier = Modifier.size(26.dp)
+                                    )
+                                }
+                                Spacer(Modifier.width(14.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text(
+                                        book.title,
+                                        fontWeight = FontWeight.Bold,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
                                     if (book.author.isNotBlank()) {
-                                        Text("Par ${book.author}", style = MaterialTheme.typography.bodySmall)
+                                        Spacer(Modifier.height(2.dp))
+                                        Text(
+                                            "Par ${book.author}",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
                                     }
                                 }
                             }
-                            Text(book.description, style = MaterialTheme.typography.bodyMedium)
-                            OutlinedButton(
-                                onClick = { selectedBook = book },
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Text("Découvrir ce livre")
+                            Text(
+                                book.description,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                                OutlinedButton(
+                                    onClick = { selectedBook = book },
+                                    shape = RoundedCornerShape(12.dp)
+                                ) {
+                                    Text("Découvrir ce livre")
+                                }
                             }
                         }
                     }
@@ -147,6 +211,7 @@ fun BooksScreen(onBack: () -> Unit) {
     selectedBook?.let { book ->
         AlertDialog(
             onDismissRequest = { selectedBook = null },
+            shape = RoundedCornerShape(24.dp),
             title = { Text(book.title) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

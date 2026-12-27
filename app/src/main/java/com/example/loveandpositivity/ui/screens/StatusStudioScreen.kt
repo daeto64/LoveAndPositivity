@@ -52,6 +52,7 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -136,7 +137,12 @@ fun StatusStudioScreen(vm: MainViewModel, onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Studio de statuts") },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onSurface
+                ),
+                title = { Text("Studio de statuts", fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Retour")
@@ -165,14 +171,19 @@ fun StatusStudioScreen(vm: MainViewModel, onBack: () -> Unit) {
                             }
                         }
                     }
-                    IconButton(onClick = { imagePicker.launch("image/*") }, enabled = !isLoadingImage) {
-                        Icon(Icons.Default.UploadFile, contentDescription = "Choisir une image dans le téléphone")
+                    IconButton(
+                        onClick = { imagePicker.launch("image/*") },
+                        enabled = !isLoadingImage,
+                        modifier = Modifier.background(MaterialTheme.colorScheme.primaryContainer, CircleShape)
+                    ) {
+                        Icon(Icons.Default.UploadFile, contentDescription = "Choisir une image dans le téléphone", tint = MaterialTheme.colorScheme.onPrimaryContainer)
                     }
                 }
             }
             OutlinedTextField(
                 value = text,
                 onValueChange = { text = it },
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth(),
                 placeholder = { Text("Écris ton message ici…") },
                 minLines = 3,
@@ -181,6 +192,7 @@ fun StatusStudioScreen(vm: MainViewModel, onBack: () -> Unit) {
             OutlinedTextField(
                 value = signature,
                 onValueChange = { value -> signature = value.take(20) },
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text("Ta signature") },
                 placeholder = { Text("Ton prénom ou ton pseudo") },
@@ -206,7 +218,7 @@ fun StatusStudioScreen(vm: MainViewModel, onBack: () -> Unit) {
                     val item = statusPalettes[index]
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
                         Box(
-                            modifier = Modifier.size(48.dp).clip(CircleShape)
+                            modifier = Modifier.size(54.dp).clip(CircleShape)
                                 .background(Brush.linearGradient(listOf(item.start, item.end)))
                                 .then(if (selectedPalette == index) Modifier.border(3.dp, MaterialTheme.colorScheme.primary, CircleShape) else Modifier)
                                 .clickable { selectedPalette = index },
@@ -223,8 +235,8 @@ fun StatusStudioScreen(vm: MainViewModel, onBack: () -> Unit) {
             Text("Aperçu", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Card(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp),
-                shape = RoundedCornerShape(18.dp),
-                elevation = CardDefaults.cardElevation(4.dp)
+                shape = RoundedCornerShape(22.dp),
+                elevation = CardDefaults.cardElevation(6.dp)
             ) {
                 Box(
                     modifier = Modifier.fillMaxWidth().aspectRatio(format.ratio)
@@ -315,7 +327,8 @@ fun StatusStudioScreen(vm: MainViewModel, onBack: () -> Unit) {
                     }
                 },
                 enabled = !isSharing && !isLoadingImage && text.isNotBlank() && signature.isNotBlank(),
-                modifier = Modifier.fillMaxWidth().height(52.dp)
+                shape = RoundedCornerShape(18.dp),
+                modifier = Modifier.fillMaxWidth().height(56.dp)
             ) {
                 if (isSharing) CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                 else {
